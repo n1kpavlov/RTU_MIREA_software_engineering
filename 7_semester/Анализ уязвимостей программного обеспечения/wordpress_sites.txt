@@ -1,0 +1,38 @@
+Сайты mirea.ru на WordPress (по списку subs.txt)
+Всего поддоменов в списке: 555
+Отвечают на DNS: 298 (остальные 257 не резолвятся — внутренние vl*-NAT хосты и мёртвые имена)
+Проверено по HTTP/HTTPS: 296
+
+НАЙДЕННЫЕ САЙТЫ НА WORDPRESS: 1
+
+1) https://stavropol.mirea.ru/
+   Название: Филиал РТУ МИРЭА в г. Ставрополе
+   Признаки:
+     - Метатег <meta name="generator" content="WordPress 5.0.22">
+     - Подключение стилей/скриптов из wp-content и wp-includes (ver=5.0.22)
+     - Ссылка REST API: <link rel="https://api.w.org/" href=".../wp-json/">
+     - /wp-login.php — 200, форма входа WordPress
+     - /wp-json/ — 200, REST API отвечает
+     - Тема: wp-content/themes/Four
+     - /xmlrpc.php — 403 (закрыт)
+     - /readme.html — 200
+
+
+ЛОЖНОЕ СРАБАТЫВАНИЕ:
+- opk.mirea.ru — в HTML есть строка "wp-content", но это чужой логотип
+  (hotlink с istokmw.ru/wp-content/uploads/2022/11/Logo_svg.svg).
+  wp-login.php, wp-json, xmlrpc — все 404. Не WordPress.
+
+МЕТОДИКА
+1. Из subs.txt взяты 555 поддоменов; 257 отфильтрованы (DNS не резолвится).
+2. Для каждого из 298 живых хостов: GET / по HTTPS, при неудаче по HTTP.
+3. Сигнатуры WordPress:
+   - wp-content / wp-includes в HTML главной
+   - заголовок X-Pingback: .../xmlrpc.php
+   - <link rel="https://api.w.org/"> (REST API)
+   - метатег generator с "WordPress"
+   - прямые запросы: /wp-login.php (форма входа), /wp-json/ (REST),
+     /readme.html, /xmlrpc.php
+4. Три независимых прохода; результаты сходятся.
+5. Хосты, не попавшие в результат: не WordPress (Bitrix, самописные CMS,
+   Tilda-заглушки "Domain has been assigned", страницы ошибок/недоступны).
